@@ -75,7 +75,7 @@ spooky.thenEvaluate(function (x) {
 
 ### Function tuples
 
-Second, wherever a Casper method accepts a function, its Spooky analogue accepts a **function tuple**. A function tuple is an array of length two. The first element is an argument hash. The second is the function that will be passed to the Casper method. Each key in the argument hash is made available as a variable of the same name in the function's scope, initialized to the key's value in the hash.
+Second, wherever a Casper method accepts a function, its Spooky analogue accepts a **function tuple**. A function tuple is an array of length two. The first element is an argument hash. The second is the function that will be passed to the Casper method. Each key in the argument hash is made available as a variable of the same name in the function's scope, initialized to the key's value in the hash. This makes it possible to use a function tuple and an argument hash in the same call.
 
 ```javascript
 var x = 'spooky';
