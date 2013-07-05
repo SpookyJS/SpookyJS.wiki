@@ -99,7 +99,25 @@ spooky.thenEvaluate([{
 });
 ```
 
+### Arguments are passed by value
+
+Remember that function tuples receive the **value** of any variables passed to them. If the function modifies its copy, that change is not observed in Spooky's environment. This is true of argument hashes as well.
+
+```javascript
+var x = 'spooky';
+
+spooky.then([{
+  x: x
+}, function () {
+  x = 'casper';
+}]);
+
+console.log('x:', x); // -> x: spooky
+```
+
 ### Putting it all together
+
+It's possible to do complicated things with these tools, but use restraint: it can quickly become difficult to keep the scopes and environments straight.
 
 ```javascript
 spooky.start('http://example.com/the-page.html');
@@ -113,13 +131,13 @@ spooky.then([{
     console.log('x:', x); // -> x: spooky
     console.log('y:', y); // -> y: casper
 
-    return 'the-page.html';
+    return [x, y, 'and the-page.html'].join(', ');
   }, {
     x: x,
     y: y
   });
 
-  console.log('z:', z); // -> x: the-page.html
+  console.log('z:', z); // -> z: spooky, casper, and the-page.html
 }]);
 
 spooky.run();
