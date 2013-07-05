@@ -31,8 +31,10 @@ spooky.thenEvaluate(function () {
 spooky.run();
 ```
 
-The Node.js, PhantomJS, and web page environments are isolated from one another.
-It is not possible to reference values in one environment another.
+## JavaScript environments are isolated
+
+The Node.js, PhantomJS, and web page JavaScript environments are isolated from one another.
+It is not possible to reference values in one environment from another.
 
 ```javascript
 var x = 'spooky';
@@ -51,12 +53,33 @@ spooky.thenEvaluate(function () {
 spooky.run();
 ```
 
+## Passing values between JavaScript environments
+
 However, it *is* possible to *copy* values from one environment to another -
-provided the value can be serialized to JSON.
+provided the value can be serialized to JSON. Spooky provides two ways to do this.
+
+### Argument hashes
+
+First, Spooky's analogues of Casper methods that accept an argument hash also accept a hash. Spooky does not yet support the new calling convention introduced in Casper 1.0; see [#68](https://github.com/WaterfallEngineering/SpookyJS/issues/68).
 
 ```javascript
 var x = 'spooky';
-spooky.start('http://example.com/the-page.html');
+
+// spooky.thenEvaluate accepts an options argument (just like Casper)
+spooky.thenEvaluate(function (x) {
+  console.log('x:', x); // -> x: spooky
+}, {
+  x: x
+});
+```
+
+### Function tuples
+
+Second, wherever a Casper method accepts a function, its Spooky analogue accepts a **function tuple**. A function tuple is an array of length two. The first element is an argument hash. The second is the function that will be passed to the Casper method. Each key in the argument hash is made available as a variable of the same name in the function's scope, initialized to the key's value in the hash.
+
+```javascript
+var x = 'spooky';
+var y = 'kooky';
 
 // spooky.then accepts a function tuple
 spooky.then([{
@@ -65,13 +88,20 @@ spooky.then([{
   console.log('x:', x); // -> x: spooky
 }]);
 
-// spooky.thenEvaluate accepts an options argument (just like Casper)
-spooky.thenEvaluate(function (x) {
+// spooky.thenEvaluate accepts both a function tuple and an argument hash
+spooky.thenEvaluate([{
+  y: y
+}, function (x) {
   console.log('x:', x); // -> x: spooky
-}, {
+  console.log('y:', y); // -> y: kooky
+}], {
   x: x
 });
+```
 
+### Putting it all together
+
+```javascript
 spooky.then([{
   x: x
 }, function () {
