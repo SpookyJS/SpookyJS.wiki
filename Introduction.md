@@ -34,7 +34,7 @@ spooky.run();
 ## JavaScript environments are isolated
 
 The Node.js, PhantomJS, and web page JavaScript environments are isolated from one another.
-It is not possible to reference values in one environment from another.
+It is not possible to reference values in one environment from another. Spooky serializes the functions it is passed and sends them to the child, which deserializes them in its environment. This means that variables can appear to be in scope when in fact they aren't even in the same JavaScript environment!
 
 ```javascript
 var x = 'spooky';
