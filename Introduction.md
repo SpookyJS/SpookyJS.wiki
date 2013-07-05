@@ -102,6 +102,9 @@ spooky.thenEvaluate([{
 ### Putting it all together
 
 ```javascript
+spooky.start('http://example.com/the-page.html');
+
+var x = 'spooky';
 spooky.then([{
   x: x
 }, function () {
