@@ -110,6 +110,7 @@ spooky.then([{
   x: x
 }, function () {
   x = 'casper';
+  console.log('x:', x); // -> x: casper
 }]);
 
 console.log('x:', x); // -> x: spooky
