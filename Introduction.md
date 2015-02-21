@@ -99,6 +99,16 @@ spooky.thenEvaluate([{
 });
 ```
 
+The observed variable values in Casper are the result of serializing to JSON and then deserializing. This means that values like `undefined` will not be passed through to Casper.
+
+```javascript
+spooky.then([{
+  x: undefined
+}, function () {
+  console.log('x:', x); // -> ReferenceError: `x` is not defined
+}]);
+```
+
 ### Arguments are passed by value
 
 Remember that function tuples receive the **value** of any variables passed to them. If the function modifies its copy, that change is not observed in Spooky's environment. This is true of argument hashes as well.
