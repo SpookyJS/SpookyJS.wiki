@@ -6,7 +6,7 @@ Specifically, each Spooky instance spawns a child Casper process that runs a
 [bootstrap
 script](https://github.com/WaterfallEngineering/SpookyJS/blob/master/lib/bootstrap.js).
 The bootstrap script sets up a JSON-RPC server that listens for commands from
-the parent Spooky instance over a *transport* (either HTTP or stdin). The script
+the parent Spooky instance over a *transport* (either HTTP or stdio). The script
 also sets up a JSON-RPC client that sends events to the parent Spooky instance
 via stdout.
 
